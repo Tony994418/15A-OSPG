@@ -1,12 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#190f18">
+  <meta name="theme-color" content="#130d13">
 
-  <title>Sofía XV | Midnight Royale</title>
+  <title>Sofía 15 | Midnight Royale</title>
 
   <meta name="description" content="Una noche, un sueño, una celebración inolvidable. Acompáñame a celebrar mis XV años.">
 
@@ -21,12 +20,9 @@
 
 <body>
 
-  <!-- =========================================
-       INTRO · THE PRIVATE INVITATION
-  ========================================== -->
+  <!-- PORTADA DE APERTURA -->
 
   <div class="intro-screen" id="introScreen">
-
     <div class="intro-grain"></div>
 
     <div class="intro-topline">
@@ -36,16 +32,16 @@
 
     <div class="intro-content">
 
-      <span class="intro-kicker">YOU ARE CORDIALLY INVITED TO</span>
+      <span class="intro-kicker">ESTÁS CORDIALMENTE INVITADO A</span>
 
       <div class="invitation-seal">
         <span>S</span>
         <i></i>
       </div>
 
-      <p class="intro-pretitle">THE CELEBRATION OF</p>
+      <p class="intro-pretitle">A LA CELEBRACIÓN DE</p>
 
-      <h1>SOFÍA <span>XV</span></h1>
+      <h1 id="introTitle">SOFÍA <span>15</span></h1>
 
       <div class="intro-rule">
         <span></span>
@@ -60,25 +56,22 @@
         <i class="fa-solid fa-arrow-right"></i>
       </button>
 
-      <span class="intro-date">15 · APRIL · 2027</span>
+      <span class="intro-date" id="introDate">15 · ABRIL · 2027</span>
 
     </div>
 
     <div class="intro-bottomline">
-      <span>A NIGHT TO REMEMBER</span>
-      <span>SCROLL TO DISCOVER</span>
+      <span>UNA NOCHE PARA RECORDAR</span>
+      <span>HECHO CON AMOR</span>
     </div>
-
   </div>
 
 
-  <!-- =========================================
-       MAIN EXPERIENCE
-  ========================================== -->
+  <!-- EXPERIENCIA PRINCIPAL -->
 
   <main class="main-content" id="mainContent">
 
-    <!-- HERO · THE COVER -->
+    <!-- 01. PRESENTACIÓN -->
 
     <section class="hero" id="inicio">
 
@@ -100,9 +93,21 @@
           <h1 class="hero-name">SOFÍA</h1>
         </div>
 
+        <div class="hero-divider">
+          <span></span>
+          <i class="fa-solid fa-star"></i>
+          <span></span>
+        </div>
+
+        <p class="hero-message">
+          Hay momentos que pasan una vez en la vida,
+          y sueños que merecen convertirse en recuerdos.
+          Hoy quiero compartir uno de los más especiales contigo.
+        </p>
+
         <div class="hero-bottom">
           <span class="hero-date" id="heroDate">15 · ABRIL · 2027</span>
-          <span class="hero-location">CELEBRATING A NEW CHAPTER</span>
+          <span class="hero-location">A NEW CHAPTER BEGINS</span>
         </div>
 
       </div>
@@ -110,7 +115,7 @@
       <div class="hero-side hero-side-left">A NIGHT TO REMEMBER</div>
       <div class="hero-side hero-side-right">EST. 2027</div>
 
-      <a href="#manifesto" class="hero-scroll">
+      <a href="#fecha" class="hero-scroll">
         <span>DESCUBRIR</span>
         <i class="fa-solid fa-arrow-down"></i>
       </a>
@@ -120,62 +125,11 @@
     </section>
 
 
-    <!-- MANIFESTO · A NEW CHAPTER -->
-
-    <section class="manifesto-section" id="manifesto">
-
-      <div class="manifesto-top">
-        <span class="section-label">01 / THE BEGINNING</span>
-        <span class="section-label">A NEW CHAPTER</span>
-      </div>
-
-      <div class="manifesto-layout">
-
-        <div class="manifesto-number">
-          <span>15</span>
-          <small>YEARS OF DREAMS</small>
-        </div>
-
-        <div class="manifesto-copy">
-
-          <span class="eyebrow">UN MOMENTO · UNA HISTORIA · UN SUEÑO</span>
-
-          <h2>
-            No es solo<br>
-            una noche.<br>
-            Es el comienzo<br>
-            de <em>algo extraordinario.</em>
-          </h2>
-
-          <p>
-            Hay etapas que merecen celebrarse de una manera especial.
-            Hoy comienza una nueva historia, llena de ilusiones,
-            sueños y momentos que quiero guardar para siempre.
-          </p>
-
-          <div class="manifesto-signature">
-            <span>Con mucho cariño,</span>
-            <strong class="signature">Sofía</strong>
-          </div>
-
-        </div>
-
-      </div>
-
-      <div class="manifesto-bottom">
-        <span>THE NIGHT OF MY DREAMS</span>
-        <span>15 YEARS · INFINITE DREAMS</span>
-      </div>
-
-    </section>
-
-
-    <!-- COUNTDOWN · THE DATE -->
+    <!-- 02. CUENTA REGRESIVA -->
 
     <section class="countdown-section" id="fecha">
 
       <div class="countdown-photo"></div>
-
       <div class="countdown-overlay"></div>
 
       <div class="countdown-inner">
@@ -219,10 +173,10 @@
         </div>
 
         <div class="countdown-date">
-          <span>15</span>
+          <span id="countdownDay">15</span>
           <div>
-            <strong>ABRIL</strong>
-            <small>2027 · 04:00 PM</small>
+            <strong id="countdownMonth">ABRIL</strong>
+            <small id="countdownYear">2027 · 04:00 PM</small>
           </div>
         </div>
 
@@ -231,13 +185,13 @@
     </section>
 
 
-    <!-- THE NIGHT · EVENT DETAILS -->
+    <!-- 03. DETALLES DEL EVENTO -->
 
     <section class="night-section" id="celebracion">
 
       <div class="section-heading night-heading">
 
-        <span class="section-label">02 / THE CELEBRATION</span>
+        <span class="section-label">03 / THE CELEBRATION</span>
 
         <span class="eyebrow">THE NIGHT AWAITS</span>
 
@@ -270,10 +224,17 @@
 
             <p class="event-place" id="ceremonyPlace">Iglesia principal</p>
 
-            <p class="event-address" id="ceremonyAddress">Celendín, Cajamarca</p>
+            <p class="event-address" id="ceremonyAddress">Cajamarca, Cajamarca</p>
 
-            <a href="https://www.google.com/maps" target="_blank" rel="noopener" id="ceremonyMap" class="event-map">
-              VER UBICACIÓN <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <a href="https://www.google.com/maps"
+               target="_blank"
+               rel="noopener noreferrer"
+               id="ceremonyMap"
+               class="event-map">
+
+              VER UBICACIÓN
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
             </a>
 
           </div>
@@ -299,10 +260,17 @@
 
             <p class="event-place" id="receptionPlace">Salón de eventos</p>
 
-            <p class="event-address" id="receptionAddress">Celendín, Cajamarca</p>
+            <p class="event-address" id="receptionAddress">Cajamarca, Cajamarca</p>
 
-            <a href="https://www.google.com/maps" target="_blank" rel="noopener" id="receptionMap" class="event-map">
-              VER UBICACIÓN <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <a href="https://www.google.com/maps"
+               target="_blank"
+               rel="noopener noreferrer"
+               id="receptionMap"
+               class="event-map">
+
+              VER UBICACIÓN
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
             </a>
 
           </div>
@@ -320,74 +288,7 @@
     </section>
 
 
-    <!-- THE MOMENTS · GALLERY -->
-
-    <section class="gallery-section" id="galeria">
-
-      <div class="gallery-heading">
-
-        <div>
-          <span class="section-label">03 / THE VISUAL DIARY</span>
-          <h2>Un mundo<br>de <em>recuerdos.</em></h2>
-        </div>
-
-        <p>
-          Cada fotografía guarda una historia.
-          Aquí comienza la nuestra.
-        </p>
-
-      </div>
-
-      <div class="editorial-gallery">
-
-        <button class="gallery-item gallery-one"
-          data-image="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1800&q=90">
-          <img
-            src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=85"
-            alt="Celebración especial"
-            loading="lazy">
-          <span class="gallery-caption">01 / THE CELEBRATION</span>
-        </button>
-
-        <button class="gallery-item gallery-two"
-          data-image="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1800&q=90">
-          <img
-            src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85"
-            alt="Luces de celebración"
-            loading="lazy">
-          <span class="gallery-caption">02 / THE MAGIC</span>
-        </button>
-
-        <div class="gallery-quote">
-          <span>“</span>
-          <p>Make every<br>moment <em>count.</em></p>
-          <small>THE NIGHT OF MY DREAMS</small>
-        </div>
-
-        <button class="gallery-item gallery-three"
-          data-image="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=90">
-          <img
-            src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85"
-            alt="Decoración elegante"
-            loading="lazy">
-          <span class="gallery-caption">03 / THE DETAILS</span>
-        </button>
-
-        <button class="gallery-item gallery-four"
-          data-image="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1800&q=90">
-          <img
-            src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=85"
-            alt="Una noche especial"
-            loading="lazy">
-          <span class="gallery-caption">04 / THE MEMORIES</span>
-        </button>
-
-      </div>
-
-    </section>
-
-
-    <!-- DRESS CODE · THE LOOK -->
+    <!-- 04. CÓDIGO DE VESTIMENTA -->
 
     <section class="dress-section" id="dresscode">
 
@@ -397,7 +298,7 @@
 
         <span class="section-label">04 / THE DRESS CODE</span>
 
-        <span class="eyebrow">YOUR BEST LOOK</span>
+        <span class="eyebrow">TU MEJOR LOOK</span>
 
         <h2>Elegancia<br>para una noche <em>especial.</em></h2>
 
@@ -425,45 +326,7 @@
     </section>
 
 
-    <!-- GIFT · A LITTLE SOMETHING -->
-
-    <section class="gift-section" id="regalos">
-
-      <div class="gift-decoration">XV</div>
-
-      <div class="gift-content">
-
-        <span class="section-label">05 / WITH LOVE</span>
-
-        <div class="gift-symbol">
-          <i class="fa-solid fa-gift"></i>
-        </div>
-
-        <span class="eyebrow">YOUR PRESENCE IS EVERYTHING</span>
-
-        <h2>Un detalle<br>con <em>cariño.</em></h2>
-
-        <p>
-          Lo más importante para mí es compartir esta noche contigo.
-          Si deseas tener un detalle especial, aquí encontrarás la información.
-        </p>
-
-        <button class="gift-button" id="giftButton">
-          <span>DESCUBRIR DETALLES</span>
-          <i class="fa-solid fa-arrow-down"></i>
-        </button>
-
-        <div class="gift-details" id="giftDetails">
-          <span>GIFT INFORMATION</span>
-          <p id="giftInfo">Aquí podrás colocar los datos de tu mesa de regalos.</p>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- RSVP · THE FINAL INVITATION -->
+    <!-- 05. CONFIRMACIÓN -->
 
     <section class="rsvp-section" id="confirmar">
 
@@ -472,7 +335,7 @@
 
       <div class="rsvp-content">
 
-        <span class="section-label">06 / THE FINAL INVITATION</span>
+        <span class="section-label">05 / THE FINAL INVITATION</span>
 
         <span class="eyebrow light">ONE NIGHT · ONE MEMORY</span>
 
@@ -488,64 +351,71 @@
           <i class="fa-brands fa-whatsapp"></i>
         </button>
 
-        <span class="rsvp-note">I CAN'T WAIT TO SEE YOU</span>
+        <span class="rsvp-note">No veo la hora de verte</span>
 
       </div>
 
     </section>
 
 
-    <!-- FOOTER -->
+    <!-- 06. CIERRE MINIMALISTA -->
 
-    <footer class="footer">
+   <footer class="footer royal-message" id="finalMessage">
 
-      <div class="footer-monogram">S</div>
+  <div class="message-ornament">
+    <span></span>
+    <i>✦</i>
+    <span></span>
+  </div>
 
-      <span class="eyebrow">THE NIGHT OF MY DREAMS</span>
+  <p class="message-eyebrow">
+    UN PEQUEÑO MENSAJE DE SOFÍA
+  </p>
 
-      <h2>SOFÍA <em>XV</em></h2>
+  <h2 class="message-heading">
+    Queridos amigos y familiares...
+  </h2>
 
-      <p>15 · APRIL · 2027</p>
+  <div class="message-body">
+    <p id="typingMessage"></p>
+    <span class="typing-cursor" id="typingCursor"></span>
+  </div>
 
-      <div class="footer-divider"></div>
+  <div class="message-signature" id="messageSignature">
+    <span class="signature-line"></span>
 
-      <span class="footer-thanks">THANK YOU FOR BEING PART OF MY STORY</span>
+    <p>Con todo mi cariño,</p>
 
-      <div class="footer-brand">
-        <span>AN EXPERIENCE CREATED BY</span>
-        <strong>ILUSIONA STUDIO</strong>
-      </div>
+    <h3>SOFÍA</h3>
 
-    </footer>
+    <span class="signature-xv">XV</span>
+  </div>
+
+  <div class="message-thanks">
+    GRACIAS POR SER PARTE DE ESTA NOCHE
+  </div>
+
+  <div class="message-brand">
+    ILUSIONA STUDIO
+  </div>
+
+</footer>
 
   </main>
 
 
-  <!-- =========================================
-       LIGHTBOX
-  ========================================== -->
-
-  <div class="lightbox" id="lightbox">
-
-    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar fotografía">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
-
-    <img src="" alt="Fotografía ampliada" id="lightboxImage">
-
-  </div>
-
-
-  <!-- =========================================
-       MUSIC
-  ========================================== -->
+  <!-- MÚSICA -->
 
   <audio id="backgroundMusic" loop preload="none">
     <source src="assets/audio/musica-xv.mp3" type="audio/mpeg">
   </audio>
 
-  <button class="music-button" id="musicButton" aria-label="Reproducir música">
+  <button class="music-button"
+          id="musicButton"
+          aria-label="Reproducir música">
+
     <i class="fa-solid fa-play"></i>
+
   </button>
 
 

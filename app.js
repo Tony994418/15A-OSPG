@@ -1,14 +1,14 @@
 
-// =====================================================
-// ILUSIONA STUDIO
-// MIDNIGHT ROYALE — SOFÍA XV
-// EXPERIENCIA DIGITAL
-// =====================================================
+/* =====================================================
+   ILUSIONA STUDIO
+   MIDNIGHT ROYALE — SOFÍA XV
+   EXPERIENCIA DIGITAL · COMPACT EDITION
+===================================================== */
 
 
-// =====================================================
-// 01. CONFIGURACIÓN PERSONALIZABLE
-// =====================================================
+/* =====================================================
+   01. CONFIGURACIÓN PERSONALIZABLE
+===================================================== */
 
 const CONFIG = {
 
@@ -17,7 +17,7 @@ const CONFIG = {
 
   fecha: {
     dia: 15,
-    mes: 3, // 0 enero, 1 febrero, 2 marzo...
+    mes: 3,
     anio: 2027,
     hora: 16,
     minuto: 0
@@ -42,10 +42,6 @@ const CONFIG = {
     mensaje: "¡Hola! Confirmo mi asistencia a la celebración de los XV años de Sofía. ¡Muchas gracias por la invitación!"
   },
 
-  regalo: {
-    informacion: "Aquí podrás colocar los datos de tu mesa de regalos."
-  },
-
   musica: {
     activada: true
   }
@@ -53,13 +49,14 @@ const CONFIG = {
 };
 
 
-// =====================================================
-// 02. VARIABLES
-// =====================================================
+/* =====================================================
+   02. VARIABLES
+===================================================== */
 
 let introScreen;
 let openInvitation;
 let mainContent;
+
 let music;
 let musicButton;
 
@@ -70,9 +67,9 @@ let invitationOpened = false;
 let animationsStarted = false;
 
 
-// =====================================================
-// 03. INICIALIZACIÓN
-// =====================================================
+/* =====================================================
+   03. INICIALIZACIÓN
+===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -88,17 +85,21 @@ document.addEventListener("DOMContentLoaded", () => {
   configurarDatos();
   configurarCuentaRegresiva();
   configurarApertura();
-  configurarGaleria();
-  configurarRegalos();
   configurarWhatsApp();
   configurarMusica();
+  configurarEstrellas();
+  configurarAnimacionContador();
+  configurarBotonArriba();
+
+  configurarMensajeFinal();
+  configurarAnimacionVestimenta();
 
 });
 
 
-// =====================================================
-// 04. FECHA Y DATOS DEL EVENTO
-// =====================================================
+/* =====================================================
+   04. FECHA DEL EVENTO
+===================================================== */
 
 function obtenerFechaEvento() {
 
@@ -107,23 +108,48 @@ function obtenerFechaEvento() {
     CONFIG.fecha.mes,
     CONFIG.fecha.dia,
     CONFIG.fecha.hora,
-    CONFIG.fecha.minuto
+    CONFIG.fecha.minuto,
+    0
   );
 
 }
 
 
+function obtenerFechaTexto() {
+
+  const fecha = obtenerFechaEvento();
+
+  const dia = String(fecha.getDate()).padStart(2, "0");
+
+  const mes = fecha.toLocaleDateString("es-PE", {
+    month: "long"
+  }).toUpperCase();
+
+  const anio = fecha.getFullYear();
+
+  return `${dia} · ${mes} · ${anio}`;
+
+}
+
+
+/* =====================================================
+   05. CONFIGURACIÓN DE DATOS
+===================================================== */
+
 function configurarDatos() {
 
-  const nombre = CONFIG.nombre;
+  const nombre = CONFIG.nombre.trim();
 
   document.title = `${nombre} XV | Midnight Royale`;
 
-  const introTitle = document.querySelector(".intro-content h1");
+  const introTitle = document.getElementById("introTitle");
 
   if (introTitle) {
-    introTitle.innerHTML = `${nombre.toUpperCase()} <span>XV</span>`;
+    introTitle.innerHTML =
+      `${nombre.toUpperCase()} <span>XV</span>`;
   }
+
+  actualizarTexto("introDate", obtenerFechaTexto());
 
   const heroName = document.querySelector(".hero-name");
 
@@ -131,49 +157,59 @@ function configurarDatos() {
     heroName.textContent = nombre.toUpperCase();
   }
 
-  const footerTitle = document.querySelector(".footer h2");
+  actualizarTexto("heroDate", obtenerFechaTexto());
 
-  if (footerTitle) {
-    footerTitle.innerHTML = `${nombre.toUpperCase()} <em>XV</em>`;
-  }
+  actualizarTexto(
+    "countdownDay",
+    String(CONFIG.fecha.dia).padStart(2, "0")
+  );
 
-  const signature = document.querySelector(".signature");
-
-  if (signature) {
-    signature.textContent = nombre;
-  }
-
-  // Fecha visible
   const fecha = obtenerFechaEvento();
 
-  const fechaTexto = fecha.toLocaleDateString("es-PE", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric"
-  });
+  actualizarTexto(
+    "countdownMonth",
+    fecha.toLocaleDateString("es-PE", {
+      month: "long"
+    }).toUpperCase()
+  );
 
-  const heroDate = document.getElementById("heroDate");
+  const horaTexto = formatearHora(
+    CONFIG.fecha.hora,
+    CONFIG.fecha.minuto
+  );
 
-  if (heroDate) {
-    heroDate.textContent = fechaTexto
-      .replace(/ de /g, " · ")
-      .toUpperCase();
-  }
+  actualizarTexto(
+    "countdownYear",
+    `${CONFIG.fecha.anio} · ${horaTexto}`
+  );
 
-  // Ceremonia
   actualizarTexto("ceremonyPlace", CONFIG.ceremonia.lugar);
   actualizarTexto("ceremonyAddress", CONFIG.ceremonia.direccion);
   actualizarTexto("ceremonyTime", CONFIG.ceremonia.hora);
   actualizarEnlace("ceremonyMap", CONFIG.ceremonia.mapa);
 
-  // Recepción
   actualizarTexto("receptionPlace", CONFIG.recepcion.lugar);
   actualizarTexto("receptionAddress", CONFIG.recepcion.direccion);
   actualizarTexto("receptionTime", CONFIG.recepcion.hora);
   actualizarEnlace("receptionMap", CONFIG.recepcion.mapa);
 
-  // Regalos
-  actualizarTexto("giftInfo", CONFIG.regalo.informacion);
+  CONFIG.whatsapp.mensaje =
+    `¡Hola! Confirmo mi asistencia a la celebración de los XV años de ${nombre}. ¡Muchas gracias por la invitación!`;
+
+}
+
+
+function formatearHora(hora, minuto) {
+
+  const periodo = hora >= 12 ? "PM" : "AM";
+
+  let hora12 = hora % 12;
+
+  if (hora12 === 0) {
+    hora12 = 12;
+  }
+
+  return `${String(hora12).padStart(2, "0")}:${String(minuto).padStart(2, "0")} ${periodo}`;
 
 }
 
@@ -193,25 +229,34 @@ function actualizarEnlace(id, url) {
 
   const elemento = document.getElementById(id);
 
-  if (elemento && url) {
-    elemento.href = url;
-  }
+  if (!elemento || !url) return;
+
+  elemento.href = url;
+  elemento.target = "_blank";
+  elemento.rel = "noopener noreferrer";
 
 }
 
 
-// =====================================================
-// 05. APERTURA DE LA EXPERIENCIA
-// =====================================================
+/* =====================================================
+   06. APERTURA DE LA INVITACIÓN
+===================================================== */
 
 function configurarApertura() {
 
   if (!openInvitation || !introScreen || !mainContent) {
-    console.error("No se encontraron los elementos de apertura.");
+
+    console.error(
+      "No se encontraron los elementos de apertura."
+    );
+
     return;
   }
 
-  openInvitation.addEventListener("click", abrirInvitacion);
+  openInvitation.addEventListener(
+    "click",
+    abrirInvitacion
+  );
 
 }
 
@@ -224,21 +269,19 @@ function abrirInvitacion() {
 
   openInvitation.disabled = true;
 
-  // Iniciar música sin retrasar la experiencia
   iniciarMusicaDeBienvenida();
 
-  // Mostrar el contenido
   mainContent.classList.add("visible");
 
-  // Salida de la portada
   introScreen.classList.add("hide");
 
-  // Habilitar desplazamiento
   document.body.classList.remove("locked");
 
-  window.scrollTo(0, 0);
+  window.scrollTo({
+    top: 0,
+    behavior: "instant"
+  });
 
-  // Preparar animaciones después de mostrar el contenido
   requestAnimationFrame(() => {
 
     requestAnimationFrame(() => {
@@ -256,42 +299,39 @@ function iniciarMusicaDeBienvenida() {
 
   if (!CONFIG.musica.activada || !music) return;
 
-  try {
+  music.play()
+    .then(() => {
 
-    const promesa = music.play();
+      actualizarBotonMusica(true);
 
-    if (promesa && typeof promesa.then === "function") {
+    })
+    .catch(() => {
 
-      promesa
-        .then(() => actualizarBotonMusica(true))
-        .catch(() => actualizarBotonMusica(false));
+      actualizarBotonMusica(false);
 
-    }
-
-  } catch (error) {
-
-    actualizarBotonMusica(false);
-
-  }
+    });
 
 }
 
 
-// =====================================================
-// 06. CUENTA REGRESIVA
-// =====================================================
+/* =====================================================
+   07. CUENTA REGRESIVA
+===================================================== */
 
 function configurarCuentaRegresiva() {
 
   const fechaEvento = obtenerFechaEvento();
 
-  const titulo = document.querySelector(".countdown-inner h2");
+  const titulo = document.querySelector(
+    ".countdown-inner h2"
+  );
 
   function actualizarCuenta() {
 
     const ahora = new Date();
 
-    const diferencia = fechaEvento.getTime() - ahora.getTime();
+    const diferencia =
+      fechaEvento.getTime() - ahora.getTime();
 
     if (diferencia <= 0) {
 
@@ -301,7 +341,8 @@ function configurarCuentaRegresiva() {
       actualizarTexto("seconds", "00");
 
       if (titulo) {
-        titulo.innerHTML = "¡La noche ha <em>llegado!</em>";
+        titulo.innerHTML =
+          "¡La noche ha <em>llegado!</em>";
       }
 
       clearInterval(countdownInterval);
@@ -325,23 +366,41 @@ function configurarCuentaRegresiva() {
       (diferencia / 1000) % 60
     );
 
-    actualizarTexto("days", String(dias).padStart(3, "0"));
-    actualizarTexto("hours", String(horas).padStart(2, "0"));
-    actualizarTexto("minutes", String(minutos).padStart(2, "0"));
-    actualizarTexto("seconds", String(segundos).padStart(2, "0"));
+    actualizarTexto(
+      "days",
+      String(dias).padStart(3, "0")
+    );
+
+    actualizarTexto(
+      "hours",
+      String(horas).padStart(2, "0")
+    );
+
+    actualizarTexto(
+      "minutes",
+      String(minutos).padStart(2, "0")
+    );
+
+    actualizarTexto(
+      "seconds",
+      String(segundos).padStart(2, "0")
+    );
 
   }
 
   actualizarCuenta();
 
-  countdownInterval = setInterval(actualizarCuenta, 1000);
+  countdownInterval = setInterval(
+    actualizarCuenta,
+    1000
+  );
 
 }
 
 
-// =====================================================
-// 07. ANIMACIONES EDITORIALES
-// =====================================================
+/* =====================================================
+   08. ANIMACIONES GENERALES
+===================================================== */
 
 function iniciarAnimaciones() {
 
@@ -351,17 +410,20 @@ function iniciarAnimaciones() {
 
   const elementos = document.querySelectorAll(
 
-    ".manifesto-number, .manifesto-copy, " +
-    ".countdown-inner, .night-heading, .event-panel, " +
-    ".night-note, .gallery-heading, .gallery-item, " +
-    ".gallery-quote, .dress-image, .dress-content, " +
-    ".gift-content, .rsvp-content"
+    ".hero-center, " +
+    ".countdown-inner, " +
+    ".night-heading, " +
+    ".event-panel, " +
+    ".night-note, " +
+    ".dress-image, " +
+    ".dress-content, " +
+    ".rsvp-content, " +
+    ".footer"
 
   );
 
   if (!elementos.length) return;
 
-  // Compatibilidad con navegadores sin IntersectionObserver
   if (!("IntersectionObserver" in window)) {
 
     elementos.forEach(elemento => {
@@ -372,32 +434,39 @@ function iniciarAnimaciones() {
 
   }
 
-  animationObserver = new IntersectionObserver((entries) => {
+  animationObserver = new IntersectionObserver(
 
-    entries.forEach(entry => {
+    (entries) => {
 
-      if (entry.isIntersecting) {
+      entries.forEach(entry => {
 
-        entry.target.classList.add("active");
+        if (entry.isIntersecting) {
 
-        animationObserver.unobserve(entry.target);
+          entry.target.classList.add("active");
 
-      }
+          animationObserver.unobserve(
+            entry.target
+          );
 
-    });
+        }
 
-  }, {
-    threshold: 0.08,
-    rootMargin: "0px 0px -35px 0px"
-  });
+      });
 
+    },
 
-  elementos.forEach((elemento, index) => {
+    {
+      threshold: 0.08,
+      rootMargin: "0px 0px -35px 0px"
+    }
+
+  );
+
+  elementos.forEach(elemento => {
 
     elemento.classList.add("reveal");
 
-    // Activación inmediata de los elementos que ya están visibles
-    const posicion = elemento.getBoundingClientRect();
+    const posicion =
+      elemento.getBoundingClientRect();
 
     if (posicion.top < window.innerHeight * 0.92) {
 
@@ -414,134 +483,169 @@ function iniciarAnimaciones() {
 }
 
 
-// =====================================================
-// 08. GALERÍA INMERSIVA
-// =====================================================
+/* =====================================================
+   09. ANIMACIÓN EDITORIAL DEL DRESS CODE
+   LETRAS QUE APARECEN Y RETROCEDEN CON EL SCROLL
+===================================================== */
 
-function configurarGaleria() {
+function configurarAnimacionVestimenta() {
 
-  const galleryItems = document.querySelectorAll(".gallery-item");
+  const titulo = document.querySelector(
+    ".dress-content h2"
+  );
 
-  const lightbox = document.getElementById("lightbox");
+  if (!titulo) return;
 
-  const lightboxImage = document.getElementById("lightboxImage");
+  const reducirMovimiento = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
-  const lightboxClose = document.getElementById("lightboxClose");
+  if (reducirMovimiento) return;
 
-  if (!lightbox || !lightboxImage) return;
+  if (titulo.dataset.lettersReady === "true") return;
 
+  titulo.dataset.lettersReady = "true";
 
-  galleryItems.forEach(item => {
+  // Recoger los nodos de texto sin eliminar el HTML
+  // existente, incluyendo el elemento <em>.
+  const walker = document.createTreeWalker(
+    titulo,
+    NodeFilter.SHOW_TEXT
+  );
 
-    item.addEventListener("click", () => {
+  const nodos = [];
 
-      const image = item.dataset.image;
+  while (walker.nextNode()) {
+    nodos.push(walker.currentNode);
+  }
 
-      if (!image) return;
+  nodos.forEach(nodo => {
 
-      lightboxImage.src = image;
+    const fragmento = document.createDocumentFragment();
 
-      lightbox.classList.add("active");
+    Array.from(nodo.textContent).forEach(caracter => {
 
-      document.body.classList.add("locked");
+      if (/\s/.test(caracter)) {
+
+        fragmento.appendChild(
+          document.createTextNode(caracter)
+        );
+
+        return;
+      }
+
+      const letra = document.createElement("span");
+
+      letra.className = "dress-letter";
+      letra.textContent = caracter;
+
+      fragmento.appendChild(letra);
 
     });
 
+    nodo.parentNode.replaceChild(fragmento, nodo);
+
   });
 
+  const letras = titulo.querySelectorAll(".dress-letter");
 
-  function cerrarGaleria() {
+  if (!letras.length) return;
 
-    if (!lightbox.classList.contains("active")) return;
+  let framePendiente = false;
 
-    lightbox.classList.remove("active");
+  function limitar(valor, minimo, maximo) {
+    return Math.min(Math.max(valor, minimo), maximo);
+  }
 
-    document.body.classList.remove("locked");
+  function actualizarLetras() {
 
-    setTimeout(() => {
+    framePendiente = false;
 
-      if (!lightbox.classList.contains("active")) {
-        lightboxImage.src = "";
-      }
+    const rect = titulo.getBoundingClientRect();
 
-    }, 450);
+    const inicio = window.innerHeight * 0.94;
+    const final = window.innerHeight * 0.20;
+
+    const progreso = limitar(
+      (inicio - rect.top) / (inicio - final),
+      0,
+      1
+    );
+
+    letras.forEach((letra, indice) => {
+
+      // Cada letra tiene un pequeño retraso progresivo.
+      const retraso = indice * 0.0035;
+
+      const progresoLetra = limitar(
+        (progreso - retraso) / 0.65,
+        0,
+        1
+      );
+
+      const desplazamiento =
+        (1 - progresoLetra) * 25;
+
+      letra.style.opacity = progresoLetra;
+
+      letra.style.transform =
+        `translate3d(0, ${desplazamiento}px, 0)`;
+
+    });
 
   }
 
+  function solicitarActualizacion() {
 
-  if (lightboxClose) {
-    lightboxClose.addEventListener("click", cerrarGaleria);
+    if (framePendiente) return;
+
+    framePendiente = true;
+
+    requestAnimationFrame(actualizarLetras);
+
   }
 
+  // Estado inicial.
+  actualizarLetras();
 
-  lightbox.addEventListener("click", event => {
+  // La misma función sirve al bajar y al subir.
+  window.addEventListener(
+    "scroll",
+    solicitarActualizacion,
+    { passive: true }
+  );
 
-    if (event.target === lightbox) {
-      cerrarGaleria();
-    }
-
-  });
-
-
-  document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape") {
-      cerrarGaleria();
-    }
-
-  });
+  window.addEventListener(
+    "resize",
+    solicitarActualizacion,
+    { passive: true }
+  );
 
 }
 
 
-// =====================================================
-// 09. DETALLES DE REGALOS
-// =====================================================
-
-function configurarRegalos() {
-
-  const giftButton = document.getElementById("giftButton");
-
-  const giftDetails = document.getElementById("giftDetails");
-
-  if (!giftButton || !giftDetails) return;
-
-  giftButton.addEventListener("click", () => {
-
-    const abierto = giftDetails.classList.toggle("show");
-
-    if (abierto) {
-
-      giftButton.innerHTML =
-        '<span>CERRAR DETALLES</span><i class="fa-solid fa-arrow-up"></i>';
-
-    } else {
-
-      giftButton.innerHTML =
-        '<span>DESCUBRIR DETALLES</span><i class="fa-solid fa-arrow-down"></i>';
-
-    }
-
-  });
-
-}
-
-
-// =====================================================
-// 10. CONFIRMACIÓN POR WHATSAPP
-// =====================================================
+/* =====================================================
+   10. CONFIRMACIÓN POR WHATSAPP
+===================================================== */
 
 function configurarWhatsApp() {
 
-  const confirmButton = document.getElementById("confirmButton");
+  const confirmButton =
+    document.getElementById("confirmButton");
 
   if (!confirmButton) return;
 
   confirmButton.addEventListener("click", () => {
 
-    const numero = CONFIG.whatsapp.numero.replace(/\D/g, "");
+    const numero = CONFIG.whatsapp.numero.replace(
+      /\D/g,
+      ""
+    );
 
-    if (!numero || numero === "51999999999") {
+    if (
+      !numero ||
+      numero === "51999999999"
+    ) {
 
       alert(
         "Configura el número de WhatsApp en app.js antes de publicar la invitación."
@@ -551,20 +655,27 @@ function configurarWhatsApp() {
 
     }
 
-    const mensaje = encodeURIComponent(CONFIG.whatsapp.mensaje);
+    const mensaje = encodeURIComponent(
+      CONFIG.whatsapp.mensaje
+    );
 
-    const url = `https://wa.me/${numero}?text=${mensaje}`;
+    const url =
+      `https://wa.me/${numero}?text=${mensaje}`;
 
-    window.open(url, "_blank", "noopener,noreferrer");
+    window.open(
+      url,
+      "_blank",
+      "noopener,noreferrer"
+    );
 
   });
 
 }
 
 
-// =====================================================
-// 11. MÚSICA
-// =====================================================
+/* =====================================================
+   11. MÚSICA
+===================================================== */
 
 function configurarMusica() {
 
@@ -578,40 +689,42 @@ function configurarMusica() {
 
   }
 
+  musicButton.addEventListener(
+    "click",
+    async () => {
 
-  musicButton.addEventListener("click", async () => {
+      if (music.paused) {
 
-    if (music.paused) {
+        try {
 
-      try {
+          await music.play();
 
-        await music.play();
+          actualizarBotonMusica(true);
 
-        actualizarBotonMusica(true);
+        } catch (error) {
 
-      } catch (error) {
+          actualizarBotonMusica(false);
+
+          alert(
+            "No se pudo reproducir la música. Verifica el archivo MP3."
+          );
+
+        }
+
+      } else {
+
+        music.pause();
 
         actualizarBotonMusica(false);
 
-        alert("No se pudo reproducir la música. Verifica el archivo MP3.");
-
       }
 
-    } else {
-
-      music.pause();
-
-      actualizarBotonMusica(false);
-
     }
-
-  });
-
+  );
 
   music.addEventListener("play", () => {
     actualizarBotonMusica(true);
   });
-
 
   music.addEventListener("pause", () => {
     actualizarBotonMusica(false);
@@ -634,7 +747,10 @@ function actualizarBotonMusica(sonando) {
 
     musicButton.classList.add("playing");
 
-    musicButton.setAttribute("aria-label", "Pausar música");
+    musicButton.setAttribute(
+      "aria-label",
+      "Pausar música"
+    );
 
   } else {
 
@@ -642,213 +758,371 @@ function actualizarBotonMusica(sonando) {
 
     musicButton.classList.remove("playing");
 
-    musicButton.setAttribute("aria-label", "Reproducir música");
-
-  }
-
-}
-
-/* ==========================================
-   ILUSIONA STUDIO
-   DETALLES FINALES — MIDNIGHT ROYALE
-========================================== */
-
-(() => {
-  const iniciarDetallesFinales = () => {
-
-    const mainContent = document.getElementById("mainContent");
-    if (!mainContent) return;
-
-    const reducirMovimiento = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-/* ======================================
-   1. ESTELA DE ESTRELLAS CHAMPAGNE
-   COMPUTADORA + CELULAR
-====================================== */
-
-
-/* ======================================
-   ESTELA DE ESTRELLAS CHAMPAGNE
-   LAPTOP + CELULAR
-====================================== */
-
-let ultimoDestello = 0;
-
-function crearEstrella(x, y) {
-
-  const estrella = document.createElement("span");
-  estrella.className = "cursor-spark";
-
-  const tamanos = [10, 13, 16, 19, 22];
-
-  const tamano = tamanos[
-    Math.floor(Math.random() * tamanos.length)
-  ];
-
-  estrella.style.left = `${x}px`;
-  estrella.style.top = `${y}px`;
-
-  estrella.style.setProperty("--spark-size", `${tamano}px`);
-  estrella.style.setProperty(
-    "--spark-x",
-    `${(Math.random() - 0.5) * 65}px`
-  );
-  estrella.style.setProperty(
-    "--spark-y",
-    `${(Math.random() - 0.5) * 65}px`
-  );
-
-  document.body.appendChild(estrella);
-
-  setTimeout(() => estrella.remove(), 1200);
-}
-
-
-function generarEstrellas(x, y, cantidad = 3) {
-
-  const ahora = Date.now();
-
-  if (ahora - ultimoDestello < 35) return;
-
-  ultimoDestello = ahora;
-
-  for (let i = 0; i < cantidad; i++) {
-    crearEstrella(
-      x + (Math.random() - 0.5) * 22,
-      y + (Math.random() - 0.5) * 22
+    musicButton.setAttribute(
+      "aria-label",
+      "Reproducir música"
     );
+
   }
+
 }
 
 
-// LAPTOP: movimiento del cursor
-document.addEventListener("mousemove", (e) => {
-  generarEstrellas(e.clientX, e.clientY, 3);
-});
+/* =====================================================
+   12. ESTRELLAS CHAMPAGNE
+   LAPTOP + CELULAR
+===================================================== */
+
+function configurarEstrellas() {
+
+  let ultimoDestello = 0;
+
+  function crearEstrella(x, y) {
+
+    const estrella =
+      document.createElement("span");
+
+    estrella.className = "cursor-spark";
+
+    const tamanos = [10, 13, 16, 19, 22];
+
+    const tamano = tamanos[
+      Math.floor(Math.random() * tamanos.length)
+    ];
+
+    estrella.style.left = `${x}px`;
+    estrella.style.top = `${y}px`;
+
+    estrella.style.setProperty(
+      "--spark-size",
+      `${tamano}px`
+    );
+
+    estrella.style.setProperty(
+      "--spark-x",
+      `${(Math.random() - 0.5) * 65}px`
+    );
+
+    estrella.style.setProperty(
+      "--spark-y",
+      `${(Math.random() - 0.5) * 65}px`
+    );
+
+    document.body.appendChild(estrella);
+
+    setTimeout(() => {
+      estrella.remove();
+    }, 1200);
+
+  }
 
 
-// CELULAR: primer toque
-document.addEventListener("touchstart", (e) => {
+  function generarEstrellas(x, y, cantidad = 3) {
 
-  const toque = e.touches[0];
+    const ahora = Date.now();
 
-  if (!toque) return;
+    if (ahora - ultimoDestello < 35) return;
 
-  generarEstrellas(
-    toque.clientX,
-    toque.clientY,
-    4
-  );
+    ultimoDestello = ahora;
 
-}, { passive: true, capture: true });
+    for (let i = 0; i < cantidad; i++) {
 
+      crearEstrella(
+        x + (Math.random() - 0.5) * 22,
+        y + (Math.random() - 0.5) * 22
+      );
 
-// CELULAR: movimiento del dedo
-document.addEventListener("touchmove", (e) => {
-
-  const toque = e.touches[0];
-
-  if (!toque) return;
-
-  generarEstrellas(
-    toque.clientX,
-    toque.clientY,
-    3
-  );
-
-}, { passive: true, capture: true });
-
-    /* ======================================
-       3. TRANSICIONES DECORATIVAS
-       Se aplican mediante CSS.
-    ====================================== */
-
-  
-
-    /* ======================================
-       4. ANIMACIÓN DEL CONTADOR
-    ====================================== */
-
-    if (!reducirMovimiento) {
-      const numerosContador = [
-        document.getElementById("days"),
-        document.getElementById("hours"),
-        document.getElementById("minutes"),
-        document.getElementById("seconds")
-      ].filter(Boolean);
-
-      numerosContador.forEach((elemento) => {
-
-        let valorAnterior = elemento.textContent.trim();
-
-        const observador = new MutationObserver(() => {
-          const valorActual = elemento.textContent.trim();
-
-          if (valorActual !== valorAnterior) {
-            valorAnterior = valorActual;
-
-            elemento.classList.remove("number-change");
-
-            // Reinicia la animación sin modificar el valor.
-            void elemento.offsetWidth;
-
-            elemento.classList.add("number-change");
-          }
-        });
-
-        observador.observe(elemento, {
-          childList: true,
-          characterData: true,
-          subtree: true
-        });
-
-      });
     }
 
+  }
 
-    /* ======================================
-       5. BOTÓN VOLVER ARRIBA
-    ====================================== */
 
-    const botonArriba = document.createElement("button");
+  document.addEventListener("mousemove", (e) => {
 
-    botonArriba.className = "back-to-top";
-    botonArriba.type = "button";
-    botonArriba.setAttribute("aria-label", "Volver al inicio");
-    botonArriba.setAttribute("title", "Volver arriba");
-    botonArriba.innerHTML = "↑";
+    generarEstrellas(
+      e.clientX,
+      e.clientY,
+      3
+    );
 
-    document.body.appendChild(botonArriba);
+  });
 
-    window.addEventListener("scroll", () => {
+
+  document.addEventListener(
+    "touchstart",
+    (e) => {
+
+      const toque = e.touches[0];
+
+      if (!toque) return;
+
+      generarEstrellas(
+        toque.clientX,
+        toque.clientY,
+        4
+      );
+
+    },
+    {
+      passive: true,
+      capture: true
+    }
+  );
+
+
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+
+      const toque = e.touches[0];
+
+      if (!toque) return;
+
+      generarEstrellas(
+        toque.clientX,
+        toque.clientY,
+        3
+      );
+
+    },
+    {
+      passive: true,
+      capture: true
+    }
+  );
+
+}
+
+
+/* =====================================================
+   13. ANIMACIÓN DE LOS NÚMEROS DEL CONTADOR
+===================================================== */
+
+function configurarAnimacionContador() {
+
+  const reducirMovimiento = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (reducirMovimiento) return;
+
+  const numeros = [
+    document.getElementById("days"),
+    document.getElementById("hours"),
+    document.getElementById("minutes"),
+    document.getElementById("seconds")
+  ].filter(Boolean);
+
+  numeros.forEach(elemento => {
+
+    let valorAnterior =
+      elemento.textContent.trim();
+
+    const observador = new MutationObserver(() => {
+
+      const valorActual =
+        elemento.textContent.trim();
+
+      if (valorActual === valorAnterior) return;
+
+      valorAnterior = valorActual;
+
+      elemento.classList.remove("number-change");
+
+      void elemento.offsetWidth;
+
+      elemento.classList.add("number-change");
+
+    });
+
+    observador.observe(elemento, {
+      childList: true,
+      characterData: true,
+      subtree: true
+    });
+
+  });
+
+}
+
+
+/* =====================================================
+   14. BOTÓN VOLVER ARRIBA
+===================================================== */
+
+function configurarBotonArriba() {
+
+  const botonArriba =
+    document.createElement("button");
+
+  botonArriba.className = "back-to-top";
+
+  botonArriba.type = "button";
+
+  botonArriba.setAttribute(
+    "aria-label",
+    "Volver al inicio"
+  );
+
+  botonArriba.setAttribute(
+    "title",
+    "Volver arriba"
+  );
+
+  botonArriba.innerHTML =
+    '<i class="fa-solid fa-arrow-up"></i>';
+
+  document.body.appendChild(botonArriba);
+
+  window.addEventListener(
+    "scroll",
+    () => {
+
       if (window.scrollY > 500) {
-        botonArriba.classList.add("visible");
-      } else {
-        botonArriba.classList.remove("visible");
-      }
-    }, { passive: true });
 
-    botonArriba.addEventListener("click", () => {
+        botonArriba.classList.add("visible");
+
+      } else {
+
+        botonArriba.classList.remove("visible");
+
+      }
+
+    },
+    {
+      passive: true
+    }
+  );
+
+  botonArriba.addEventListener(
+    "click",
+    () => {
+
+      const reducirMovimiento =
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
       window.scrollTo({
         top: 0,
         behavior: reducirMovimiento ? "auto" : "smooth"
       });
-    });
 
-  };
+    }
+  );
+
+}
 
 
-  // Funciona tanto si el documento ya cargó como si aún está cargando.
-  if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      iniciarDetallesFinales,
-      { once: true }
+/* =====================================================
+   15. MENSAJE FINAL — EFECTO DE ESCRITURA
+===================================================== */
+
+function configurarMensajeFinal() {
+
+  const seccion =
+    document.getElementById("finalMessage");
+
+  const texto =
+    document.getElementById("typingMessage");
+
+  const cursor =
+    document.getElementById("typingCursor");
+
+  const firma =
+    document.getElementById("messageSignature");
+
+  if (!seccion || !texto || !cursor || !firma) {
+
+    console.warn(
+      "No se encontraron todos los elementos del mensaje final."
     );
-  } else {
-    iniciarDetallesFinales();
+
+    return;
   }
 
-})();
+  const mensaje =
+    "Me hace muchísima ilusión poder compartir esta noche tan especial con ustedes. Gracias por estar aquí, por su cariño y por formar parte de un recuerdo que guardaré para siempre en mi corazón. ¡Espero que disfruten esta noche tanto como yo!";
+
+  let iniciado = false;
+  let indice = 0;
+  let temporizador = null;
+
+  texto.textContent = "";
+
+  cursor.style.display = "inline-block";
+
+  firma.classList.remove("visible");
+
+
+  function escribir() {
+
+    if (indice >= mensaje.length) {
+
+      cursor.style.display = "none";
+
+      setTimeout(() => {
+
+        firma.classList.add("visible");
+
+      }, 550);
+
+      return;
+    }
+
+    texto.textContent += mensaje.charAt(indice);
+
+    indice++;
+
+    temporizador = setTimeout(escribir, 26);
+
+  }
+
+
+  function iniciar() {
+
+    if (iniciado) return;
+
+    iniciado = true;
+
+    setTimeout(escribir, 650);
+
+  }
+
+
+  if ("IntersectionObserver" in window) {
+
+    const observador = new IntersectionObserver(
+
+      (entries) => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+
+            iniciar();
+
+            observador.disconnect();
+
+          }
+
+        });
+
+      },
+
+      {
+        threshold: 0.05,
+        rootMargin: "0px 0px -5% 0px"
+      }
+
+    );
+
+    observador.observe(seccion);
+
+  } else {
+
+    iniciar();
+
+  }
+
+}
