@@ -663,19 +663,20 @@ function actualizarBotonMusica(sonando) {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-
-    /* ======================================
-       1. DESTELLOS CHAMPAGNE
-    ====================================== */
 /* ======================================
    1. ESTELA DE ESTRELLAS CHAMPAGNE
+   COMPUTADORA + CELULAR
 ====================================== */
 
 const dispositivoConCursor = window.matchMedia(
   "(hover: hover) and (pointer: fine)"
 ).matches;
 
-if (dispositivoConCursor && !reducirMovimiento) {
+const dispositivoTactil = window.matchMedia(
+  "(pointer: coarse)"
+).matches;
+
+if (!reducirMovimiento) {
 
   let ultimoDestello = 0;
 
@@ -685,116 +686,92 @@ if (dispositivoConCursor && !reducirMovimiento) {
 
     estrella.className = "cursor-spark";
 
-    // Diferentes tamaños para dar profundidad.
-    const tamanos = [7, 10, 13, 16, 19];
+    const tamanos = [9, 12, 15, 18, 21];
 
     const tamano = tamanos[
       Math.floor(Math.random() * tamanos.length)
     ];
 
-    // Dispersión suave alrededor del cursor.
     const desplazamientoX = (Math.random() - 0.5) * 55;
     const desplazamientoY = (Math.random() - 0.5) * 55;
 
     estrella.style.left = `${x}px`;
     estrella.style.top = `${y}px`;
 
-    estrella.style.setProperty(
-      "--spark-size",
-      `${tamano}px`
-    );
-
-    estrella.style.setProperty(
-      "--spark-x",
-      `${desplazamientoX}px`
-    );
-
-    estrella.style.setProperty(
-      "--spark-y",
-      `${desplazamientoY}px`
-    );
+    estrella.style.setProperty("--spark-size", `${tamano}px`);
+    estrella.style.setProperty("--spark-x", `${desplazamientoX}px`);
+    estrella.style.setProperty("--spark-y", `${desplazamientoY}px`);
 
     document.body.appendChild(estrella);
 
-    setTimeout(() => {
-      estrella.remove();
-    }, 1200);
+    setTimeout(() => estrella.remove(), 1200);
   };
 
 
-  document.addEventListener("mousemove", (e) => {
-
-    if (mainContent.offsetParent === null) return;
+  const generarEstela = (x, y, cantidad) => {
 
     const ahora = Date.now();
 
-    // Mayor frecuencia de aparición.
-    if (ahora - ultimoDestello < 45) return;
+    if (ahora - ultimoDestello < 55) return;
 
     ultimoDestello = ahora;
 
-    // Dos o tres estrellas por movimiento.
-    const cantidad = Math.random() > 0.45 ? 3 : 2;
-
     for (let i = 0; i < cantidad; i++) {
-      crearEstrella(
-        e.clientX + (Math.random() - 0.5) * 18,
-        e.clientY + (Math.random() - 0.5) * 18
-      );
-    }
 
-  });
+      crearEstrella(
+        x + (Math.random() - 0.5) * 20,
+        y + (Math.random() - 0.5) * 20
+      );
+
+    }
+  };
+
+
+  // COMPUTADORA
+  if (dispositivoConCursor) {
+
+    document.addEventListener("mousemove", (e) => {
+
+      if (mainContent.offsetParent === null) return;
+
+      generarEstela(
+        e.clientX,
+        e.clientY,
+        Math.random() > 0.35 ? 3 : 2
+      );
+
+    });
+
+  }
+
+
+  // CELULAR Y TABLET
+  if (dispositivoTactil) {
+
+    document.addEventListener("touchmove", (e) => {
+
+      if (mainContent.offsetParent === null) return;
+
+      const toque = e.touches[0];
+
+      generarEstela(
+        toque.clientX,
+        toque.clientY,
+        2
+      );
+
+    }, { passive: true });
+
+  }
 
 }
-
-
-    /* ======================================
-       2. PROFUNDIDAD DEL NÚMERO 15
-    ====================================== */
-
-    const numero15 = document.querySelector(
-      ".manifesto-number span"
-    );
-
-    if (numero15 && !reducirMovimiento) {
-      let desplazamientoPendiente = false;
-
-      window.addEventListener("scroll", () => {
-        if (desplazamientoPendiente) return;
-
-        desplazamientoPendiente = true;
-
-        requestAnimationFrame(() => {
-          const seccion = numero15.closest(".manifesto-section");
-
-          if (seccion) {
-            const rect = seccion.getBoundingClientRect();
-            const centroPantalla = window.innerHeight / 2;
-            const distancia = rect.top + rect.height / 2 - centroPantalla;
-
-            const movimiento = Math.max(
-              -14,
-              Math.min(14, distancia * -0.025)
-            );
-
-            numero15.style.transform =
-              `translate3d(0, ${movimiento}px, 0)`;
-          }
-
-          desplazamientoPendiente = false;
-        });
-
-      }, { passive: true });
-    }
-
 
     /* ======================================
        3. TRANSICIONES DECORATIVAS
        Se aplican mediante CSS.
     ====================================== */
 
-    // No requiere JavaScript adicional.
-
+  
 
     /* ======================================
        4. ANIMACIÓN DEL CONTADOR
