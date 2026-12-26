@@ -2603,3 +2603,13 @@ img {
     transition: none;
   }
 }
+
+/* ESTRELLAS ACTIVAS EN CELULARES */
+
+@media (max-width: 600px) {
+  .cursor-spark {
+    display: block !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+  }
+}

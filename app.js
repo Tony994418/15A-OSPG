@@ -668,103 +668,97 @@ function actualizarBotonMusica(sonando) {
    COMPUTADORA + CELULAR
 ====================================== */
 
-const dispositivoConCursor = window.matchMedia(
-  "(hover: hover) and (pointer: fine)"
-).matches;
 
-const dispositivoTactil = window.matchMedia(
-  "(pointer: coarse)"
-).matches;
+/* ======================================
+   ESTELA DE ESTRELLAS CHAMPAGNE
+   LAPTOP + CELULAR
+====================================== */
 
-if (!reducirMovimiento) {
+let ultimoDestello = 0;
 
-  let ultimoDestello = 0;
+function crearEstrella(x, y) {
 
-  const crearEstrella = (x, y) => {
+  const estrella = document.createElement("span");
+  estrella.className = "cursor-spark";
 
-    const estrella = document.createElement("span");
+  const tamanos = [10, 13, 16, 19, 22];
 
-    estrella.className = "cursor-spark";
+  const tamano = tamanos[
+    Math.floor(Math.random() * tamanos.length)
+  ];
 
-    const tamanos = [9, 12, 15, 18, 21];
+  estrella.style.left = `${x}px`;
+  estrella.style.top = `${y}px`;
 
-    const tamano = tamanos[
-      Math.floor(Math.random() * tamanos.length)
-    ];
+  estrella.style.setProperty("--spark-size", `${tamano}px`);
+  estrella.style.setProperty(
+    "--spark-x",
+    `${(Math.random() - 0.5) * 65}px`
+  );
+  estrella.style.setProperty(
+    "--spark-y",
+    `${(Math.random() - 0.5) * 65}px`
+  );
 
-    const desplazamientoX = (Math.random() - 0.5) * 55;
-    const desplazamientoY = (Math.random() - 0.5) * 55;
+  document.body.appendChild(estrella);
 
-    estrella.style.left = `${x}px`;
-    estrella.style.top = `${y}px`;
-
-    estrella.style.setProperty("--spark-size", `${tamano}px`);
-    estrella.style.setProperty("--spark-x", `${desplazamientoX}px`);
-    estrella.style.setProperty("--spark-y", `${desplazamientoY}px`);
-
-    document.body.appendChild(estrella);
-
-    setTimeout(() => estrella.remove(), 1200);
-  };
-
-
-  const generarEstela = (x, y, cantidad) => {
-
-    const ahora = Date.now();
-
-    if (ahora - ultimoDestello < 55) return;
-
-    ultimoDestello = ahora;
-
-    for (let i = 0; i < cantidad; i++) {
-
-      crearEstrella(
-        x + (Math.random() - 0.5) * 20,
-        y + (Math.random() - 0.5) * 20
-      );
-
-    }
-  };
-
-
-  // COMPUTADORA
-  if (dispositivoConCursor) {
-
-    document.addEventListener("mousemove", (e) => {
-
-      if (mainContent.offsetParent === null) return;
-
-      generarEstela(
-        e.clientX,
-        e.clientY,
-        Math.random() > 0.35 ? 3 : 2
-      );
-
-    });
-
-  }
-
-
-  // CELULAR Y TABLET
-  if (dispositivoTactil) {
-
-    document.addEventListener("touchmove", (e) => {
-
-      if (mainContent.offsetParent === null) return;
-
-      const toque = e.touches[0];
-
-      generarEstela(
-        toque.clientX,
-        toque.clientY,
-        2
-      );
-
-    }, { passive: true });
-
-  }
-
+  setTimeout(() => estrella.remove(), 1200);
 }
+
+
+function generarEstrellas(x, y, cantidad = 3) {
+
+  const ahora = Date.now();
+
+  if (ahora - ultimoDestello < 35) return;
+
+  ultimoDestello = ahora;
+
+  for (let i = 0; i < cantidad; i++) {
+    crearEstrella(
+      x + (Math.random() - 0.5) * 22,
+      y + (Math.random() - 0.5) * 22
+    );
+  }
+}
+
+
+// LAPTOP: movimiento del cursor
+document.addEventListener("mousemove", (e) => {
+  generarEstrellas(e.clientX, e.clientY, 3);
+});
+
+
+// CELULAR: primer toque
+document.addEventListener("touchstart", (e) => {
+
+  const toque = e.touches[0];
+
+  if (!toque) return;
+
+  generarEstrellas(
+    toque.clientX,
+    toque.clientY,
+    4
+  );
+
+}, { passive: true, capture: true });
+
+
+// CELULAR: movimiento del dedo
+document.addEventListener("touchmove", (e) => {
+
+  const toque = e.touches[0];
+
+  if (!toque) return;
+
+  generarEstrellas(
+    toque.clientX,
+    toque.clientY,
+    3
+  );
+
+}, { passive: true, capture: true });
 
     /* ======================================
        3. TRANSICIONES DECORATIVAS
